@@ -1,0 +1,69 @@
+/* https://hyperui.dev/components/templates/storefront/ */
+
+/* https://www.capterra.com/sem-compare/lead-capture-software/?headline=Lead%20Capture%20Page%20Creation%20Tools&utm_source=ps-google&utm_medium=ppc&utm_campaign=:1:CAP:2:COM:3:All:4:US:5:BAU:6:SOF:7:Desktop:8:BR:9:Lead_Capture&utm_content=635966678799&utm_term=lead%20capture%20page%20creator&account_campaign_id=9242212270&account_adgroup_id=145290113162&matchtype=b&network=g&gad_source=1&gad_campaignid=9242212270&gbraid=0AAAAAD4uvlu43urTBlpPo4nESIzmLgHe8&gclid=CjwKCAiA9NLZBhBGEiwAQgKKcuYiXy-2mJM0MIxeTr7TwlSeTXgAYxcudwOZVJHFzfO1eiYQwWrgkRoCgJsQAvD_BwE */
+
+/* https://www.zoho.com/crm/?utm_medium=cpc&utm_campaign=Z-CRM&utm_source=capterra&gdmcid=d53b6d24-76c6-43d6-83a4-f68c2033cbb8 */
+
+/* https://salesandmarketing.ai/lead-generation.html?gdmcid=368ecdfc-00bc-402c-9b90-0396554b8b26 */
+
+/* https://www.one-count.com/?utm_source=capterra&utm_medium=cpc&utm_campaign=cdp&gdmcid=f019e3bf-611c-4176-8e09-ce9f2876f1c8 */
+
+/* https://hightouch.com/join/composable-cdp?utm_source=gartner&utm_medium=ppc&utm_campaign=ccdp&gartner=capterra&gdmcid=974d3eb1-913a-4bd3-99bc-14104f5a9899 */
+
+/* https://visualfabriq.com/?utm_source=capterra&utm_medium=listing&utm_campaign=tpm_campaign&utm_capterra=capterra&gdmcid=b50e966b-f7e7-4073-841a-c7ed54fd3bf8 */
+
+/* https://www.govividly.com/?utm_source=capterra&utm_medium=cpc&utm_campaign=trade_promotion_management&gdmcid=7f1c9982-fcee-491c-8593-2aa987ee3e56 */
+
+/* https://landing.g2digitalmarkets.com/promomash-gdm-lp?category=Trade-Promotion-Management&utm_channel=capterra&gdmcid=888f45e6-1714-448e-9334-bfd08ac2c74e */
+
+@import "tailwindcss";
+
+@import url("./fonts.css");
+
+@theme {
+  --font-IRANSansX: "IRANSansX";
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+
+  /* Brand Colors */
+  --color-navy: #0b1b46;
+  --color-primary: #1455e8;
+  --color-orange: #ff7900;
+  --color-light-blue: #2878f0;
+
+  /* Background & Surface */
+  --color-background: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-border: #e7ebf2;
+
+  /* Text Colors */
+  --color-text-primary: #101828;
+  --color-text-secondary: #667085;
+  --color-muted: #98a2b3;
+
+  /* Status Colors */
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --color-warning: #f59e0b;
+  --color-info: #0284c7;
+}
+
+body {
+  @apply font-IRANSansX! min-h-dvh overflow-x-hidden;
+}
+
+button {
+  @apply cursor-pointer transition-all duration-150 hover:opacity-90 focus-within:ring-2 rounded-md;
+}
+
+input {
+  @apply outline-none duration-150 placeholder:text-sm placeholder:text-slate-300 placeholder:font-light focus-within:ring-3 ring-blue-500/40 px-4 text-sm;
+}
+
+textarea {
+  @apply outline-none duration-150 placeholder:text-sm pt-2 placeholder:text-slate-300 placeholder:font-light focus-within:ring-3 ring-blue-500/40 px-2 text-sm;
+}
