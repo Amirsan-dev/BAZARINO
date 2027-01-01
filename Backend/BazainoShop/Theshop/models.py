@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.core.validators import MinValueValidator, MaxValueValidator
 
 
 # Create your models here.
@@ -29,10 +29,15 @@ class Product(models.Model):
     inventory = models.PositiveIntegerField(default=0, verbose_name='موجودی')
     price = models.PositiveIntegerField(default=0, verbose_name='قیمت')
     weight = models.PositiveIntegerField(default=0, verbose_name='وزن')
-    off = models.PositiveIntegerField(default=0, verbose_name='تخفیف')
+    off = models.PositiveIntegerField(default=0, verbose_name='درصد تخفیف', validators=[MinValueValidator(0), MaxValueValidator(100)],)
     new_price = models.PositiveIntegerField(default=0, verbose_name='قیمت پس از تخفیف')
     created = models.DateTimeField(auto_now_add=True, verbose_name='زمان ایجاد')
     updated = models.DateTimeField(auto_now=True, verbose_name='زمان بروزرسانی')
+
+
+    def save(self, *args, **kwargs):
+        self.new_price = self.price * (100 - self.off) // 100
+        super().save(*args, **kwargs)
 
 
     class Meta:
