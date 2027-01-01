@@ -1,11 +1,12 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.utils.text import slugify
 
 
 # Create your models here.
 class Category(models.Model):
     name = models.CharField(max_length=250, verbose_name='نام دسته بندی')
-    slug = models.SlugField(unique=True, blank=True, max_length=250)
+    slug = models.SlugField(unique=True, blank=True, max_length=250, allow_unicode=True)
 
     class Meta:
         ordering = ['name']
@@ -25,7 +26,7 @@ class Product(models.Model):
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='products')
     name = models.CharField(max_length=300, verbose_name='نام محصول')
     description = models.TextField(verbose_name='توضیحات')
-    slug = models.SlugField(unique=True, blank=True, max_length=250)
+    slug = models.SlugField(unique=True, blank=True, max_length=250, allow_unicode=True)
     inventory = models.PositiveIntegerField(default=0, verbose_name='موجودی')
     price = models.PositiveIntegerField(default=0, verbose_name='قیمت')
     weight = models.PositiveIntegerField(default=0, verbose_name='وزن')
@@ -36,7 +37,11 @@ class Product(models.Model):
 
 
     def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name, allow_unicode=True)
+        
         self.new_price = self.price * (100 - self.off) // 100
+        
         super().save(*args, **kwargs)
 
 

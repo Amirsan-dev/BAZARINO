@@ -3,6 +3,7 @@ from .models import *
 
 # Register your models here.
 
+
 class ImageInline(admin.TabularInline):
     model = Image
     extra = 0
@@ -14,12 +15,18 @@ class FeatureInline(admin.TabularInline):
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ['name', 'slug']
-    prepopulated_fields = {'slug': ('name',)}
+
+    class Media:
+        js = ('Theshop/admin/slugify.js',)
 
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     list_display = ['name', 'inventory', 'new_price', 'created']
-    prepopulated_fields = {'slug': ('name',)}
     list_filter = ['created', 'updated']
     inlines = [ImageInline, FeatureInline]
+
+    class Media:
+        js = ('Theshop/admin/slugify.js',)
+
+
