@@ -66,3 +66,13 @@ class Image(models.Model):
         ]
         verbose_name = "تصویر"
         verbose_name_plural = "تصویر ها"
+
+
+
+class ProductFeature(models.Model):
+    name = models.CharField(max_length=255, verbose_name='نام ویژگی')
+    value = models.CharField(max_length=255, verbose_name='مقدار ویژگی')
+    product = models.ForeignKey(Product, related_name='features', on_delete=models.CASCADE, verbose_name='محصول')
+
+    def __str__(self):
+        return self.name + ":" + self.value
