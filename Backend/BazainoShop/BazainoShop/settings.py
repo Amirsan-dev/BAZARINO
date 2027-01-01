@@ -41,8 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'pillow',
-    'Theshop.app.TheshopConfig',
+    'Theshop',
 ]
 
 MIDDLEWARE = [
