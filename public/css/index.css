@@ -17,11 +17,11 @@
 /* https://landing.g2digitalmarkets.com/promomash-gdm-lp?category=Trade-Promotion-Management&utm_channel=capterra&gdmcid=888f45e6-1714-448e-9334-bfd08ac2c74e */
 
 @import "tailwindcss";
-
+@custom-variant dark (&:where(.dark, .dark *));
 @import url("./fonts.css");
 
 @theme {
-  --font-IRANSansX: "IRANSansX";
+  --font-IRANSansX: "IRANSansX", sans-serif;
 
   --breakpoint-*: initial;
   --breakpoint-sm: 576px;
@@ -29,41 +29,127 @@
   --breakpoint-lg: 992px;
   --breakpoint-xl: 1200px;
 
-  /* Brand Colors */
+  /* توکن‌های اصلی پروژه بازارینو */
   --color-navy: #0b1b46;
   --color-primary: #1455e8;
   --color-orange: #ff7900;
   --color-light-blue: #2878f0;
-
-  /* Background & Surface */
   --color-background: #f7f9fc;
   --color-surface: #ffffff;
   --color-border: #e7ebf2;
-
-  /* Text Colors */
   --color-text-primary: #101828;
   --color-text-secondary: #667085;
   --color-muted: #98a2b3;
-
-  /* Status Colors */
   --color-success: #16a34a;
   --color-error: #dc2626;
   --color-warning: #f59e0b;
   --color-info: #0284c7;
+
+  /* توکن‌های اضافه‌شده برای نمونه لندینگ و حالت دارک */
+  --color-primary-dark: #0a4cb0;
+  --color-primary-soft: #e7f0fd;
+  --color-surface-secondary: #eef2f7;
+  --color-surface-dark: #122236;
+  --color-surface-secondary-dark: #182c42;
+  --color-border-dark: #22394f;
+  --color-text-dark: #e9f1f9;
+  --color-text-secondary-dark: #a3b6c9;
+  --color-primary-soft-dark: #12325c;
+  --color-primary-text-dark: #7db3f5;
 }
 
-body {
-  @apply font-IRANSansX! min-h-dvh overflow-x-hidden;
-}
+@layer base {
+  body {
+    font-family: var(--font-IRANSansX);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+  .dark body {
+    background-color: #0b1522;
+    color: var(--color-text-dark);
+  }
 
-button {
-  @apply cursor-pointer transition-all duration-150 hover:opacity-90 focus-within:ring-2 rounded-md;
-}
-
-input {
-  @apply outline-none duration-150 placeholder:text-sm placeholder:text-slate-300 placeholder:font-light focus-within:ring-3 ring-blue-500/40 px-4 text-sm;
-}
-
-textarea {
-  @apply outline-none duration-150 placeholder:text-sm pt-2 placeholder:text-slate-300 placeholder:font-light focus-within:ring-3 ring-blue-500/40 px-2 text-sm;
+  .desk-menu {
+    transition: all 120ms ease-in;
+    padding: 8px;
+    border-radius: 13px;
+  }
+  .desk-menu:hover {
+    background-color: var(--color-primary-soft-dark);
+    color: var(--color-primary-text-dark);
+  }
+  .desk-menu-active {
+    position: relative;
+    color: var(--color-primary-text-dark);
+  }
+  .desk-menu-active::before {
+    position: absolute;
+    content: "";
+    background-color: #dd6600;
+    width: 80%;
+    border-radius: 10px;
+    height: 5px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0 auto;
+  }
+  @keyframes panelIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .panel-in {
+    animation: panelIn 0.22s ease;
+  }
+  @keyframes panelOut {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+  .panel-out {
+    animation: panelOut 0.22s ease;
+  }
+  @keyframes drawerIn {
+    from {
+      transform: translateX(-60px);
+      opacity: 0.4;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  .drawer-in {
+    animation: drawerIn 0.3s ease;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 3px solid #ff7900;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
 }

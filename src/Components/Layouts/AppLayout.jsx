@@ -1,7 +1,13 @@
 import React from "react";
-
+import { Outlet } from "react-router";
+import Header from "../common/Header/index";
 const AppLayout = () => {
-  return <div>this is app layout</div>;
+  return (
+    <>
+      <Header />
+      <Outlet />
+    </>
+  );
 };
 
 export default AppLayout;
