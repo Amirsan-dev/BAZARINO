@@ -1,3 +1,54 @@
 from django.db import models
+# from djnago_jalali.db import models as jmodel
+
 
 # Create your models here.
+class Category(models.Model):
+    name = models.CharField(max_length=250, verbose_name='نام دسته بندی')
+    slug = models.SlugField(unique=True, blank=True, max_length=250)
+
+    class Meta:
+        ordering = ['name']
+        indexes = [
+            models.Index(fields=['name'])
+        ]
+        verbose_name = 'دسته بندی'
+        verbose_name_plural = 'دسته بندی ها'
+
+
+    def __str__(self):
+        return self.name
+
+
+
+# class Product(models.Model):
+#     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='products')
+#     name = models.CharField(max_length=300, verbose_name='نام محصول')
+#     description = models.TextField(verbose_name='توضیحات')
+#     slug = models.SlugField(unique=True, blank=True, max_length=250)
+#     inventory = models.PositiveIntegerField(default=0, verbose_name='موجودی')
+#     price = models.PositiveIntegerField(default=0, verbose_name='قیمت')
+#     weight = models.PositiveIntegerField(default=0, verbose_name='وزن')
+#     off = models.PositiveIntegerField(default=0, verbose_name='تخفیف')
+#     new_price = models.PositiveIntegerField(default=0, verbose_name='قیمت پس از تخفیف')
+#     created = jmodels.jDateTimeField(auto_now_add=True, verbose_name='زمان ایجاد')
+#     updated = jmodels.jDateTimeField(auto_now=True, verbose_name='زمان بروزرسانی')
+
+
+        # managers 
+        # objects = jmodels = jManager()
+#     class Meta:
+#         ordering = ['-created']
+#         indexes = [
+#             models.Index(fields=['id', 'slug']),
+#             models.Index(fields=['name']),
+#             models.Index(fields=['-created']),
+#         ]
+#         verbose_name = 'محصول'
+#         verbose_name_plural = 'محصولات'
+
+
+#     def __str__(self):
+#         return self.name
+
+
